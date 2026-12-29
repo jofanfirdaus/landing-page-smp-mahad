@@ -10,4 +10,6 @@ deployment:
     - cd $APP && $PHP $HOME/composer.phar install --no-dev --optimize-autoloader --no-interaction --no-scripts
     - cd $APP && $PHP artisan package:discover --ansi
     - cd $APP && $PHP artisan filament:assets
+    - cd $APP && $PHP artisan migrate --force
+    - /bin/ln -sfn $APP/storage/app/public $APP/public/storage
     - echo "Deploy selesai $(date)" > $HOME/deploy-selesai.txt
