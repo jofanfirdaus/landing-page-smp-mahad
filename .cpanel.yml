@@ -12,4 +12,7 @@ deployment:
     - cd $APP && $PHP artisan filament:assets
     - cd $APP && $PHP artisan migrate --force
     - /bin/ln -sfn $APP/storage/app/public $APP/public/storage
+    - /bin/mkdir -p $HOME/public_html/mahad-app
+    - if [ -d $HOME/public_html/mahad-app/public ] && [ ! -L $HOME/public_html/mahad-app/public ]; then /bin/mv $HOME/public_html/mahad-app/public $HOME/public-lama; fi
+    - /bin/ln -sfn $APP/public $HOME/public_html/mahad-app/public
     - echo "Deploy selesai $(date)" > $HOME/deploy-selesai.txt
