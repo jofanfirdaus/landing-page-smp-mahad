@@ -1,7 +1,4 @@
 ---
 deployment:
   tasks:
-    - /bin/bash -c "date > /home/mahg7234/deploy-test.txt; whoami >> /home/mahg7234/deploy-test.txt"
-    - /bin/bash -c "ls /opt/cpanel >> /home/mahg7234/deploy-test.txt 2>&1"
-    - /bin/bash -c "ls /opt/cpanel/composer/bin >> /home/mahg7234/deploy-test.txt 2>&1"
-    - /bin/bash -c "which git composer php >> /home/mahg7234/deploy-test.txt 2>&1"
+    - '/bin/bash -c "(date; whoami; ls /opt/cpanel; ls /opt/cpanel/composer/bin; ls -d /opt/cpanel/ea-php*; which git composer php) > /home/mahg7234/deploy-test.txt 2>&1"'
