@@ -1,4 +1,10 @@
 ---
 deployment:
   tasks:
-    - '/bin/bash -c "(date; whoami; ls /opt/cpanel; ls /opt/cpanel/composer/bin; ls -d /opt/cpanel/ea-php*; which git composer php) > /home/mahg7234/deploy-test.txt 2>&1"'
+    - export APP=$HOME/mahad-app
+    - export PHP=/opt/cpanel/ea-php83/root/usr/bin/php
+    - export COMPOSER_HOME=$HOME/.composer
+    - /bin/mkdir -p $APP
+    - /bin/git archive HEAD | /bin/tar -x -C $APP
+    - cd $APP && $PHP /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction
+    - echo "Deploy selesai $(date)" > $HOME/deploy-selesai.txt
